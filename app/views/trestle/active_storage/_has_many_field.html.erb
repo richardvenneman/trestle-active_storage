@@ -15,17 +15,21 @@
                 <i class="fa fa-download"></i>
                 <span class="btn-label">Download <%= field_name %></span>
               <% end %>
-              <div>
-                <small><%= attachment.blob.filename %></small>
-                <%= builder.check_box("delete_#{field_name}_#{attachment.blob_id.to_s.gsub('-', '')}", label: "Delete this #{field_name.to_s.singularize}") %>
-              </div>
             <% else %>
               <small><%= attachment.blob.filename %></small>
             <% end %>
+            <div>
+              <small><%= attachment.blob.filename %></small>
+              <%= builder.check_box("delete_#{field_name}_#{attachment.blob_id.to_s.delete('-')}", label: "Delete this #{field_name.to_s.singularize}") %>
+            </div>
           </div>
           <hr>
         <% end %>
       <% end %>
+    </div>
+
+    <div class="progress" style="display: none">
+      <div class="progress-bar progress-bar-striped active"></div>
     </div>
 
     <%= builder.raw_file_field(field_name, class: 'active-storage__field', multiple: true, direct_upload: true) %>
